@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Access</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { transition: background 0.5s ease; background-color: #f8f9fa; min-height: 100vh; }
+        .hacked { background: #000 !important; color: #0f0 !important; font-family: 'Courier New', Courier, monospace; }
+        #main-content { padding: 50px; text-align: center; }
+        .profile-img { width: 200px; height: 200px; object-fit: cover; border-radius: 50%; border: 5px solid #0d6efd; margin-bottom: 20px; }
+        .hacked .profile-img { border-color: #0f0; filter: invert(1) hue-rotate(90deg); }
+        .hidden { display: none; }
+        
+        /* The Shake Animation */
+        .shake { animation: shake 0.5s infinite; }
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            50% { transform: translate(-1px, -2px) rotate(-1deg); }
+            100% { transform: translate(1px, 1px) rotate(0deg); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ADD YOUR MUSIC/VOICE FILE HERE -->
+<audio id="hacker-audio">
+    <source src="WhatsApp Audio 2026-07-06 at 6.07.10 PM.mp4" type="audio/mpeg">
+</audio>
+
+<div id="main-content" class="container mt-5">
+    <img src="Sakheer pa.jpeg" alt="Profile" class="profile-img" id="profile-pic">
+    <h1 id="title">Portfolio Access</h1>
+    <p id="desc">Click the button below to authorize system access.</p>
+    <button id="action-btn" class="btn btn-primary btn-lg">Authorize Access</button>
+</div>
+
+<script>
+    const btn = document.getElementById('action-btn');
+    const body = document.body;
+    const title = document.getElementById('title');
+    const desc = document.getElementById('desc');
+    const img = document.getElementById('profile-pic');
+    const audio = document.getElementById('hacker-audio');
+
+    btn.addEventListener('click', () => {
+        // Trigger Hacked state
+        body.classList.add('hacked', 'shake');
+        title.innerText = "SYSTEM BREACHED";
+        desc.innerText = "YOU HAVE BEEN HACKED BY SAKHEER PA.";
+        btn.classList.add('hidden');
+
+        // Play your custom sound/voice
+        audio.play().catch(e => console.log("Audio play failed: ", e));
+
+        // Visual glitch effect
+        setInterval(() => {
+            img.style.opacity = Math.random() > 0.8 ? 0.3 : 1;
+        }, 50);
+
+        // Alert
+        setTimeout(() => {
+            alert("Warning: Unauthorized access detected!");
+        }, 500);
+    });
+</script>
+
+</body>
+</html>
